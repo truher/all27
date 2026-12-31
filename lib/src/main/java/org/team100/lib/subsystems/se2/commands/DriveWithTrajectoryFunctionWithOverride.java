@@ -14,13 +14,13 @@ import org.team100.lib.logging.LoggerFactory.DoubleLogger;
 import org.team100.lib.reference.se2.ReferenceSE2;
 import org.team100.lib.reference.se2.TargetReferenceSE2;
 import org.team100.lib.reference.se2.TrajectoryReferenceSE2;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.VelocitySubsystemSE2;
 import org.team100.lib.subsystems.se2.commands.helper.VelocityReferenceControllerSE2;
 import org.team100.lib.targeting.Solver;
 import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.visualization.TrajectoryVisualization;
 import org.wpilib.driverstation.Alliance;
-import org.wpilib.math.geometry.Pose2d;
 
 /**
  * Follow a trajectory created at initialization time, given the pose at that
@@ -37,7 +37,7 @@ public class DriveWithTrajectoryFunctionWithOverride extends MoveAndHold {
     private final VelocitySubsystemSE2 m_drive;
     private final ControllerSE2 m_controller;
     private final TrajectoryVisualization m_viz;
-    private final Function<Pose2d, TrajectorySE2Actuation> m_trajectoryFn;
+    private final Function<StateSE2, TrajectorySE2Actuation> m_trajectoryFn;
     private final Solver m_solver;
     private final BooleanSupplier m_override;
     private final Supplier<Optional<Alliance>> m_alliance;
@@ -53,7 +53,7 @@ public class DriveWithTrajectoryFunctionWithOverride extends MoveAndHold {
             VelocitySubsystemSE2 drive,
             ControllerSE2 controller,
             TrajectoryVisualization viz,
-            Function<Pose2d, TrajectorySE2Actuation> trajectoryFn,
+            Function<StateSE2, TrajectorySE2Actuation> trajectoryFn,
             Solver solver,
             BooleanSupplier override,
             Supplier<Optional<Alliance>> alliance) {
@@ -72,7 +72,7 @@ public class DriveWithTrajectoryFunctionWithOverride extends MoveAndHold {
 
     @Override
     public void initialize() {
-        TrajectorySE2Actuation trajectory = m_trajectoryFn.apply(m_drive.getState().pose());
+        TrajectorySE2Actuation trajectory = m_trajectoryFn.apply(m_drive.getState());
         m_viz.setViz(trajectory::getPoses);
         ReferenceSE2 reference = new TrajectoryReferenceSE2(m_log, trajectory);
         ReferenceSE2 override = new TargetReferenceSE2(

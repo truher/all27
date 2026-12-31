@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.PriorityQueue;
 
 public class ThetaStar {
-    private static final boolean DEBUG = true;
+    private static final boolean DEBUG = false;
     /** Nearest neighbors, eight directions (like a queen) */
     private static final int[][] DIRS = {
             { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 },

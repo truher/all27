@@ -22,9 +22,11 @@ import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.logging.TestLoggerFactory;
 import org.team100.lib.logging.primitive.TestPrimitiveLogger;
 import org.team100.lib.path.se2.PathSE2Factory;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamicsFactory;
 import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.trajectory.se2.TrajectorySE2Factory;
 import org.team100.lib.trajectory.se2.TrajectorySE2Planner;
 import org.team100.lib.trajectory.se2.TrajectorySE2ToVectorSeries;
@@ -116,7 +118,7 @@ public class TrajectoryGallery {
                 new FieldSymmetryIdentity(), swerveKinodynamics, coralStation, 0.5);
         // the start is the goal from the previous maneuver
         Pose2d start = FieldConstants2025.makeGoal(scoringLevel, reefPoint);
-        TrajectorySE2 trajectory = toStation.apply(start);
+        TrajectorySE2Actuation trajectory = toStation.apply(new StateSE2(start));
         return new TrajectorySE2ToVectorSeries(0.1).convert(trajectory);
     }
 

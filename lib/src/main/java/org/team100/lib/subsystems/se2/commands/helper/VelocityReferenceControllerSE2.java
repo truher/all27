@@ -30,6 +30,7 @@ public class VelocityReferenceControllerSE2 extends ReferenceControllerSE2 {
         m_subsystem = subsystem;
         m_controller = controller;
         // initialize here so that the "done" state knows about the clock
+        m_controller.init();
         m_reference.initialize(subsystem.getState());
     }
 

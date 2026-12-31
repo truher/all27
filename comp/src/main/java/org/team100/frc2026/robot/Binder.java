@@ -6,6 +6,8 @@ import static org.wpilib.command2.Commands.parallel;
 import static org.wpilib.command2.Commands.sequence;
 import static org.wpilib.command2.Commands.waitSeconds;
 
+import java.util.Map;
+
 import org.team100.lib.controller.r1.AzimuthController;
 import org.team100.lib.controller.r1.FeedbackR1;
 import org.team100.lib.controller.r1.FullStateFeedback;
@@ -15,12 +17,16 @@ import org.team100.lib.hid.DriverXboxControl;
 import org.team100.lib.localization.gtsam.Odometry;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.pathfinding.hybrid_a_star.HybridAStarTrajectory;
+import org.team100.lib.pathfinding.theta_star.ThetaStarTrajectory;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.commands.DriveWithTrajectoryFunction;
 import org.team100.lib.subsystems.swerve.commands.manual.DriveFieldRelative;
 import org.team100.lib.subsystems.swerve.commands.manual.DriveMovingTargetLock;
 import org.team100.lib.subsystems.swerve.commands.manual.ManualPushbroom;
 import org.team100.lib.subsystems.swerve.kinodynamics.limiter.SwerveLimiter;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.uncertainty.OdometryNoise;
+import org.team100.lib.util.SelectableFunction;
 import org.team100.lib.visualization.TrajectoryPreview;
 import org.wpilib.command2.Commands;
 import org.wpilib.driverstation.MatchState;
@@ -34,6 +40,7 @@ import org.wpilib.system.RobotController;
  */
 public class Binder {
     public final DriverXboxControl m_driver;
+    private final SelectableFunction<StateSE2, TrajectorySE2Actuation> m_pathPlanner;
 
     public Binder(LoggerFactory rootLogger, LoggerFactory fieldLogger, Machinery machinery) {
         LoggerFactory log = rootLogger.type(this);
@@ -136,22 +143,24 @@ public class Binder {
         // whileTrue(m_driver::b,
         // machinery.m_intakeExtend.MoveBackward());
 
-        ////////
-        /// theta-star
+        //////////
+        /// 
+        /// PATH PLANNING
         /// 
 
-        // ThetaStarTrajectory tst = new ThetaStarTrajectory(
-        // () -> new Translation2d(14, 4.5));
+        // For now, use a fixed endpoint.
+        final Translation2d end = new Translation2d(14, 4.5);
 
-        //////
-        /// hybrid a-star
-        /// 
-        HybridAStarTrajectory tst = new HybridAStarTrajectory(() -> new Translation2d(14, 4.5));
+        m_pathPlanner = new SelectableFunction<>(
+                "Path Planner",
+                Map.of(
+                        "Theta-Star", new ThetaStarTrajectory(() -> end),
+                        "Hybrid A-Star", new HybridAStarTrajectory(() -> end)));
 
         TrajectoryPreview tp = new TrajectoryPreview(
                 fieldLogger,
-                tst,
-                () -> machinery.m_drive.getState().pose());
+                m_pathPlanner,
+                () -> machinery.m_drive.getState());
         ControllerSE2 controller = new FullStateControllerSE2(log,
                 2.9, // P for x/y
                 3.5, // P for theta
@@ -162,13 +171,9 @@ public class Binder {
                 1, // v tolerance
                 1);// omega tolerance
         // drive the trajectory when holding "a"
-        whileTrue(m_driver::a,
-                new DriveWithTrajectoryFunction(
-                        log,
-                        machinery.m_drive,
-                        controller,
-                        machinery.m_trajectoryViz,
-                        tp));
+        DriveWithTrajectoryFunction follower = new DriveWithTrajectoryFunction(
+                log, machinery.m_drive, controller, machinery.m_trajectoryViz, tp);
+        whileTrue(m_driver::a, follower.until(follower::isDone));
         // show the trajectory when holding "b"
         whileTrue(m_driver::b,
                 tp);
@@ -225,6 +230,6 @@ public class Binder {
 
     /** Keeps tests from conflicting. */
     public void close() {
-        //
+        m_pathPlanner.close();
     }
 }

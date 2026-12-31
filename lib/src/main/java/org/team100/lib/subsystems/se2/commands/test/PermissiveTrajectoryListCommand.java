@@ -8,11 +8,11 @@ import org.team100.lib.commands.MoveAndHold;
 import org.team100.lib.controller.se2.ControllerSE2;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.reference.se2.TrajectoryReferenceSE2;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.VelocitySubsystemSE2;
 import org.team100.lib.subsystems.se2.commands.helper.VelocityReferenceControllerSE2;
 import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.visualization.TrajectoryVisualization;
-import org.wpilib.math.geometry.Pose2d;
 
 /**
  * Similar to TrajectoryListCommand, but each trajectory starts wherever the
@@ -23,17 +23,17 @@ public class PermissiveTrajectoryListCommand extends MoveAndHold {
     private final LoggerFactory m_log;
     private final VelocitySubsystemSE2 m_drive;
     private final ControllerSE2 m_controller;
-    private final List<Function<Pose2d, TrajectorySE2Actuation>> m_trajectories;
+    private final List<Function<StateSE2, TrajectorySE2Actuation>> m_trajectories;
     private final TrajectoryVisualization m_viz;
 
-    private Iterator<Function<Pose2d, TrajectorySE2Actuation>> m_trajectoryIter;
+    private Iterator<Function<StateSE2, TrajectorySE2Actuation>> m_trajectoryIter;
     private VelocityReferenceControllerSE2 m_referenceController;
 
     public PermissiveTrajectoryListCommand(
             LoggerFactory parent,
             VelocitySubsystemSE2 swerve,
             ControllerSE2 controller,
-            List<Function<Pose2d, TrajectorySE2Actuation>> trajectories,
+            List<Function<StateSE2, TrajectorySE2Actuation>> trajectories,
             TrajectoryVisualization viz) {
         m_log = parent.type(this);
         m_drive = swerve;
@@ -54,7 +54,7 @@ public class PermissiveTrajectoryListCommand extends MoveAndHold {
         if (m_referenceController == null || m_referenceController.isDone()) {
             // get the next trajectory
             if (m_trajectoryIter.hasNext()) {
-                TrajectorySE2Actuation trajectory = m_trajectoryIter.next().apply(m_drive.getState().pose());
+                TrajectorySE2Actuation trajectory = m_trajectoryIter.next().apply(m_drive.getState());
                 TrajectoryReferenceSE2 reference = new TrajectoryReferenceSE2(m_log, trajectory);
                 m_referenceController = new VelocityReferenceControllerSE2(
                         m_log, m_drive, m_controller, reference);
@@ -76,7 +76,8 @@ public class PermissiveTrajectoryListCommand extends MoveAndHold {
 
     @Override
     public double toGo() {
-        return (m_referenceController == null) ? 0 : m_referenceController.toGo();
+                if (m_referenceController == null) return 0;        return m_referenceController.toGo();
+
     }
 
     @Override

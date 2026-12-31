@@ -21,7 +21,7 @@ public class FeedforwardControllerSE2Test {
     @Test
     void testMotionless() {
         FeedforwardControllerSE2 c = new FeedforwardControllerSE2(logger, 0.01, 0.01, 0.01, 0.01);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         VelocityControlSE2 v = c.calculate(
                 new StateSE2(
                         new StateR1(0, 0),
@@ -44,7 +44,7 @@ public class FeedforwardControllerSE2Test {
     @Test
     void testNotAtReference() {
         FeedforwardControllerSE2 c = new FeedforwardControllerSE2(logger, 0.01, 0.01, 0.01, 0.01);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         VelocityControlSE2 v = c.calculate(
                 new StateSE2(
                         new StateR1(1, 0),
@@ -67,7 +67,7 @@ public class FeedforwardControllerSE2Test {
     @Test
     void testFeedforward() {
         FeedforwardControllerSE2 c = new FeedforwardControllerSE2(logger, 0.01, 0.01, 0.01, 0.01);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         VelocityControlSE2 v = c.calculate(
                 new StateSE2(
                         new StateR1(0, 0),

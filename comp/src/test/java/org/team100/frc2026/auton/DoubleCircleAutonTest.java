@@ -8,9 +8,10 @@ import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.logging.TestLoggerFactory;
 import org.team100.lib.logging.TotalCurrentLog;
 import org.team100.lib.logging.primitive.TestPrimitiveLogger;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamicsFactory;
-import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 
 public class DoubleCircleAutonTest {
     private static final LoggerFactory log = new TestLoggerFactory(new TestPrimitiveLogger());
@@ -24,8 +25,9 @@ public class DoubleCircleAutonTest {
         try (Machinery machinery = new Machinery(log, log, currentLog)) {
             DoubleCircleAuton a = new DoubleCircleAuton(
                     log, machinery.symmetry, dynamics, controller, machinery.m_solver, machinery);
-            TrajectorySE2 t = a.t1(a.start());
-            t.getLastPoint();
+            TrajectorySE2Actuation t = a.t1(new StateSE2(a.start()));
+            // just make sure it doesn't crash
+            t.getLastControl();
         }
     }
 

@@ -3,11 +3,11 @@ package org.team100.lib.config;
 import java.util.List;
 import java.util.function.Function;
 
-import org.team100.lib.trajectory.se2.TrajectorySE2;
-
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.driverstation.Alliance;
+import org.team100.lib.state.StateSE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.wpilib.command2.Command;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.math.geometry.Pose2d;
 
 /**
  * A command with annotations that are checked against ground truth while
@@ -47,5 +47,5 @@ public interface AnnotatedCommand {
      * Starting point => trajectory
      * Chain these together to see the whole path.
      */
-    List<Function<Pose2d, TrajectorySE2>> trajectoryFns();
+    List<Function<StateSE2, TrajectorySE2Actuation>> trajectoryFns();
 }

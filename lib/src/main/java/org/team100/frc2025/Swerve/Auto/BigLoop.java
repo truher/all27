@@ -7,17 +7,16 @@ import org.team100.lib.geometry.se2.DirectionSE2;
 import org.team100.lib.geometry.se2_universal_cover.WindingPose2d;
 import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.path.se2.PathSE2Factory;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
-import org.team100.lib.trajectory.se2.TrajectorySE2;
 import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.trajectory.se2.TrajectorySE2Factory;
 import org.team100.lib.trajectory.se2.TrajectorySE2Planner;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraint;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraintFactory;
-import org.wpilib.math.geometry.Pose2d;
 
 /** big looping trajectory for testing */
-public class BigLoop implements Function<Pose2d, TrajectorySE2Actuation> {
+public class BigLoop implements Function<StateSE2, TrajectorySE2Actuation> {
     private final TrajectorySE2Planner m_planner;
 
     public BigLoop(SwerveKinodynamics kinodynamics) {
@@ -28,20 +27,20 @@ public class BigLoop implements Function<Pose2d, TrajectorySE2Actuation> {
     }
 
     @Override
-    public TrajectorySE2 apply(Pose2d p0) {
+    public TrajectorySE2Actuation apply(StateSE2 p0) {
         // field-relative
         WindingPose2d p1 = new WindingPose2d(
-                p0.getX() + 2,
-                p0.getY() - 2,
-                p0.getRotation().getRadians() + Math.PI / 2);
+                p0.pose().getX() + 2,
+                p0.pose().getY() - 2,
+                p0.pose().getRotation().getRadians() + Math.PI / 2);
         WindingPose2d p2 = new WindingPose2d(
-                p0.getX() + 4,
-                p0.getY(),
-                p0.getRotation().getRadians() + Math.PI);
+                p0.pose().getX() + 4,
+                p0.pose().getY(),
+                p0.pose().getRotation().getRadians() + Math.PI);
         WindingPose2d p3 = new WindingPose2d(
-                p0.getX() + 2,
-                p0.getY() + 2,
-                p0.getRotation().getRadians() - Math.PI / 2);
+                p0.pose().getX() + 2,
+                p0.pose().getY() + 2,
+                p0.pose().getRotation().getRadians() - Math.PI / 2);
         // note adjustment of scale and rotation "direction" (i.e. rate relative to
         // translation)
         List<WindingWaypointSE2> waypoints = List.of(

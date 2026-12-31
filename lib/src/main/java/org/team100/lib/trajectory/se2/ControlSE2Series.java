@@ -68,6 +68,14 @@ public class ControlSE2Series implements TrajectorySE2Actuation {
         return timeS > duration();
     }
 
+    @Override
+    public double duration() {
+        TimedControlSE2 last = last();
+        if (last == null)
+            return 0;
+        return last.t();
+    }
+
     private TimedControlSE2 first() {
         if (m_controls.isEmpty())
             return null;
@@ -78,13 +86,6 @@ public class ControlSE2Series implements TrajectorySE2Actuation {
         if (m_controls.isEmpty())
             return null;
         return m_controls.get(m_controls.size() - 1);
-    }
-
-    private double duration() {
-        TimedControlSE2 last = last();
-        if (last == null)
-            return 0;
-        return last.t();
     }
 
     private int length() {

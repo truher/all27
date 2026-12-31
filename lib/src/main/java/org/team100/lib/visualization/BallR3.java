@@ -81,7 +81,7 @@ public class BallR3 implements Ball {
         // velocity due to robot translation
         GlobalVelocityR3 mv = GlobalVelocityR3.fromSe2(m_robot.get().velocity());
         // Initial position is on the floor.
-        m_location = new Translation3d(m_robot.get().pose().getTranslation());
+        m_location = new Translation3d(m_robot.get().translation());
         GlobalVelocityR3 m_velocity = v.plus(mv);
         // velocity in the XY plane
         double vxy = m_velocity.normXY();

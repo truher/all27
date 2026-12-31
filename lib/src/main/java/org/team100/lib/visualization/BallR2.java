@@ -57,7 +57,7 @@ public class BallR2 implements Ball {
         // Velocity due to robot translation
         VelocityR2 mv = VelocityR2.fromSe2(m_robot.get().velocity());
         // Initial position is at the robot center.
-        m_location = m_robot.get().pose().getTranslation();
+        m_location = m_robot.get().translation();
         // Initial velocity.
         m_velocity = v.plus(mv);
     }

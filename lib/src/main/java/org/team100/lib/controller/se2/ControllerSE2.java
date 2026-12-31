@@ -33,8 +33,15 @@ public interface ControllerSE2 {
             ControlSE2 nextReference);
 
     /**
-     * True if the error is within tolerance of the reference. The definitions of
-     * "error" and "tolerance" here are implementation-specific.
+     * True if the error is within tolerance of the reference, or if the controller
+     * has been initialized but not yet called.
+     * 
+     * The definitions of "error" and "tolerance" here are implementation-specific.
      */
     boolean atReference();
+
+    /**
+     * Forces atReference to be true, until calculate() is called to inform it.
+     */
+    void init();
 }

@@ -12,9 +12,10 @@ import org.team100.lib.geometry.se2_universal_cover.WindingTransform2d;
 import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.path.se2.PathSE2Factory;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.commands.DriveWithTrajectoryFunction;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
-import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.trajectory.se2.TrajectorySE2Factory;
 import org.team100.lib.trajectory.se2.TrajectorySE2Planner;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraintFactory;
@@ -50,9 +51,9 @@ public class TurnLeftWhileSpinningRight implements AnnotatedCommand {
         command = n1.until(n1::isDone);
     }
 
-    TrajectorySE2 t1(Pose2d p1) {
+    TrajectorySE2Actuation t1(StateSE2 p1) {
         // start towards where the robot is facing (robot-relative +x)
-        DirectionSE2 d1 = DirectionSE2.fromDirections(p1.getRotation(), 0);
+        DirectionSE2 d1 = DirectionSE2.fromDirections(p1.pose().getRotation(), 0);
         WindingWaypointSE2 w1 = new WindingWaypointSE2(new WindingPose2d(p1), d1, 1);
         WindingTransform2d t1 = new WindingTransform2d(2, 2, -3 * Math.PI / 2);
         WindingPose2d p2 = new WindingPose2d(p1).plus(t1);
@@ -79,7 +80,7 @@ public class TurnLeftWhileSpinningRight implements AnnotatedCommand {
     }
 
     @Override
-    public List<Function<Pose2d, TrajectorySE2>> trajectoryFns() {
+    public List<Function<StateSE2, TrajectorySE2Actuation>> trajectoryFns() {
         return List.of(this::t1);
     }
 }

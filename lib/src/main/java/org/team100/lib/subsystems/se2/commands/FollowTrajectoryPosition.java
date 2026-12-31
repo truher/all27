@@ -43,7 +43,8 @@ public class FollowTrajectoryPosition extends MoveAndHold {
 
     @Override
     public double toGo() {
-        return (m_referenceController == null) ? 0 : m_referenceController.toGo();
+                if (m_referenceController == null) return 0;        return m_referenceController.toGo();
+
     }
 
     @Override

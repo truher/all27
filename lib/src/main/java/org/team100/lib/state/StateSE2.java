@@ -1,11 +1,11 @@
 package org.team100.lib.state;
 
 import org.team100.lib.geometry.r2.VelocityR2;
+import org.team100.lib.geometry.se2.DirectionSE2;
 import org.team100.lib.geometry.se2.VelocitySE2;
 import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.path.se2.PathSE2Point;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
-
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
@@ -114,6 +114,10 @@ public class StateSE2 implements Interpolatable<StateSE2> {
 
     public VelocityR2 velocityR2() {
         return new VelocityR2(m_x.v(), m_y.v());
+    }
+
+    public DirectionSE2 course() {
+        return new DirectionSE2(velocity());
     }
 
     /** Robot-relative speeds. */

@@ -301,7 +301,7 @@ public class Machinery implements AutoCloseable {
      */
     public Command zeroRotation() {
         return Commands.runOnce(() -> {
-            Translation2d t = m_drive.getState().pose().getTranslation();
+            Translation2d t = m_drive.getState().translation();
             Pose2d p = new Pose2d(t, Rotation2d.ZERO);
             // no influence over cartesian variance
             // a strong claim about rotation variance

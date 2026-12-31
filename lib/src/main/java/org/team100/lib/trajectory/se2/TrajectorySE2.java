@@ -145,6 +145,7 @@ public class TrajectorySE2 implements TrajectorySE2Actuation {
         return m_points.get(index);
     }
 
+    @Override
     public double duration() {
         return m_duration;
     }

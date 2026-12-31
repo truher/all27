@@ -85,12 +85,14 @@ public class Rotate extends MoveAndHold {
 
     @Override
     public boolean isDone() {
-        return m_referenceController != null && m_referenceController.isDone();
+                if (m_referenceController == null)            return true;        return m_referenceController.isDone();
+
     }
 
     @Override
     public double toGo() {
-        return (m_referenceController == null) ? 0 : m_referenceController.toGo();
+                if (m_referenceController == null) return 0;        return m_referenceController.toGo();
+
     }
 
     @Override

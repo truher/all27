@@ -85,7 +85,7 @@ public class TrajectoryReferenceSE2 implements ReferenceSE2 {
         return l2;
     }
 
-    ////////////////////////////////////////
+    ///////////////////////////////////////
 
     private double progress() {
         double progress = Takt.get() - m_startTimeS;

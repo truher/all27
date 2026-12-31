@@ -84,12 +84,14 @@ public class DriveToTranslationWithRelativeBearing extends MoveAndHold {
 
     @Override
     public boolean isDone() {
-        return m_referenceController != null && m_referenceController.isDone();
+                if (m_referenceController == null)            return true;        return m_referenceController.isDone();
+
     }
 
     @Override
     public double toGo() {
-        return (m_referenceController == null) ? 0 : m_referenceController.toGo();
+                if (m_referenceController == null) return 0;        return m_referenceController.toGo();
+
     }
 
     /** For the runway path we can switch to "go to goal" after we're aligned. */
@@ -127,7 +129,7 @@ public class DriveToTranslationWithRelativeBearing extends MoveAndHold {
     /** Robot heading to achieve the desired relative bearing to the target. */
     private Optional<Rotation2d> heading(Translation2d target) {
         Optional<Rotation2d> absoluteBearing = TargetUtil.absoluteBearing(
-                m_drive.getState().pose().getTranslation(),
+                m_drive.getState().translation(),
                 target);
         if (absoluteBearing.isEmpty())
             return Optional.empty();

@@ -7,9 +7,9 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 import org.team100.lib.logging.LoggerFactory;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.wpilib.command2.Command;
-import org.wpilib.math.geometry.Pose2d;
 
 /**
  * Proxy for trajectory function that is also a command
@@ -27,18 +27,18 @@ import org.wpilib.math.geometry.Pose2d;
  * one exists (i.e. the display command is running).
  */
 public class TrajectoryPreview extends Command
-        implements Function<Pose2d, TrajectorySE2Actuation> {
-    private final Supplier<Pose2d> m_start;
+        implements Function<StateSE2, TrajectorySE2Actuation> {
+    private final Supplier<StateSE2> m_start;
     private final TrajectoryVisualization m_viz;
-    private final Function<Pose2d, TrajectorySE2Actuation> m_tf;
+    private final Function<StateSE2, TrajectorySE2Actuation> m_tf;
     private final ExecutorService m_exec;
     private CompletableFuture<TrajectorySE2Actuation> m_future;
     private TrajectorySE2Actuation m_result;
 
     public TrajectoryPreview(
             LoggerFactory fieldLogger,
-            Function<Pose2d, TrajectorySE2Actuation> tf,
-            Supplier<Pose2d> start) {
+            Function<StateSE2, TrajectorySE2Actuation> tf,
+            Supplier<StateSE2> start) {
         m_start = start;
         m_viz = new TrajectoryVisualization(fieldLogger, "autonavigate");
         m_tf = tf;
@@ -47,7 +47,7 @@ public class TrajectoryPreview extends Command
 
     /** Provide the trajectory to the driver */
     @Override
-    public TrajectorySE2Actuation apply(Pose2d p) {
+    public TrajectorySE2Actuation apply(StateSE2 p) {
         // If there's a current result, use it.
         if (m_result != null)
             return m_result;
@@ -70,7 +70,9 @@ public class TrajectoryPreview extends Command
         // Retrieve the result from the executor thread.
         m_result = m_future.join();
         // Display the result.
-        m_viz.setViz(() -> m_result.getPoses());
+        if (m_result != null) {
+            m_viz.setViz(() -> m_result.getPoses());
+        }
         // Start the next cycle.
         m_future = plan();
     }

@@ -13,17 +13,16 @@ import org.team100.lib.path.se2.PathSE2Factory;
 import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.MockSubsystemSE2;
 import org.team100.lib.testing.Timeless;
-import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.trajectory.se2.TrajectorySE2Factory;
 import org.team100.lib.trajectory.se2.TrajectorySE2Planner;
 import org.team100.lib.trajectory.se2.constraint.ConstantConstraint;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraint;
 import org.team100.lib.trajectory.se2.constraint.YawRateConstraint;
 import org.team100.lib.visualization.TrajectoryVisualization;
-
+import org.wpilib.command2.Command;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.command2.Command;
 
 /**
  * Demonstrate DriveWithTrajectoryFunction.
@@ -49,10 +48,10 @@ public class DriveWithTrajectoryFunctionTest implements Timeless {
      * This is the key to using DriveWithTrajectoryFunction: a function that takes a
      * starting pose and returns a trajectory.
      */
-    TrajectorySE2 makeTrajectory(Pose2d startingPose) {
+    TrajectorySE2Actuation makeTrajectory(StateSE2 startingPose) {
         return planner.restToRest(
                 List.of(
-                        WindingWaypointSE2.irrotational(startingPose, 0, 1.2),
+                        WindingWaypointSE2.irrotational(startingPose.pose(), 0, 1.2),
                         WindingWaypointSE2.irrotational(
                                 new Pose2d(1, 2, new Rotation2d(Math.PI / 2)), Math.PI / 2, 1.2)));
     }

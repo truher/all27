@@ -52,7 +52,7 @@ public class DriveToTranslationFacingWithProfile extends MoveAndHold {
     @Override
     public void initialize() {
         Pose2d goal = getGoal(m_goal.get(),
-                m_drive.getState().pose().getTranslation());
+                m_drive.getState().translation());
         m_log_goal.log(() -> goal);
         m_reference = new ProfileReferenceSE2(m_log, m_profile, "embark");
         m_reference.setGoal(new StateSE2(goal));
@@ -75,7 +75,8 @@ public class DriveToTranslationFacingWithProfile extends MoveAndHold {
 
     @Override
     public boolean isDone() {
-        return m_referenceController != null && m_referenceController.isDone();
+                if (m_referenceController == null)            return true;        return m_referenceController.isDone();
+
     }
 
     public Pose2d getGoal(Translation2d goalTranslation, Translation2d robotTranslation) {

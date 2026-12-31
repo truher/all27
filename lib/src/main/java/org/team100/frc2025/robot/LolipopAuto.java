@@ -15,6 +15,7 @@ import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.localization.map.FieldSymmetry;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.profile.se2.ProfileSE2;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.commands.DriveToPoseWithProfile;
 import org.team100.lib.subsystems.se2.commands.DriveToTranslationFacingWithProfile;
 import org.team100.lib.subsystems.se2.commands.DriveWithTrajectoryFunction;
@@ -118,10 +119,10 @@ public class LolipopAuto {
                 m_machinery.m_mech.l4ToHome());
     }
 
-    private List<WindingWaypointSE2> waypoints(Pose2d p) {
+    private List<WindingWaypointSE2> waypoints(StateSE2 p) {
         return List.of(
                 WindingWaypointSE2.irrotational(
-                        p, Math.PI, 1.2),
+                        p.pose(), Math.PI, 1.2),
                 WindingWaypointSE2.irrotational(
                         new Pose2d(3, 5, new Rotation2d(0)), -2, 1.2));
     }

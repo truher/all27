@@ -3,11 +3,11 @@ package org.team100.lib.config;
 import java.util.List;
 import java.util.function.Function;
 
-import org.team100.lib.trajectory.se2.TrajectorySE2;
-
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.driverstation.Alliance;
+import org.team100.lib.state.StateSE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.wpilib.command2.Command;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.math.geometry.Pose2d;
 
 /** Legacy implementation */
 public class AnnotatedCommandImpl implements AnnotatedCommand {
@@ -52,7 +52,7 @@ public class AnnotatedCommandImpl implements AnnotatedCommand {
     }
 
     @Override
-    public List<Function<Pose2d, TrajectorySE2>> trajectoryFns() {
+    public List<Function<StateSE2, TrajectorySE2Actuation>> trajectoryFns() {
         return List.of();
     }
 }

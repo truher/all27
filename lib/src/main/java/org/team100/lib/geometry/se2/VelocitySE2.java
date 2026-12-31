@@ -43,6 +43,7 @@ public record VelocitySE2(double x, double y, double theta)
         return Math.hypot(x, y);
     }
 
+    /** L2 norm including x, y, and theta */
     public double l2norm() {
         return Math.sqrt(x * x + y * y + theta * theta);
     }

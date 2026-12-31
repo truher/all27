@@ -86,7 +86,8 @@ public class MoveWithSpline extends MoveAndHold {
 
     @Override
     public boolean isDone() {
-        return m_referenceController != null && m_referenceController.isDone();
+                if (m_referenceController == null)            return true;        return m_referenceController.isDone();
+
     }
 
     @Override

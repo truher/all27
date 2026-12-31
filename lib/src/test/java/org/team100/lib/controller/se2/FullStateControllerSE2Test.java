@@ -33,7 +33,7 @@ class FullStateControllerSE2Test implements Timeless {
     @Test
     void testAtRest() {
         FullStateControllerSE2 c = ControllerFactorySE2.test2(logger);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         VelocityControlSE2 t = c.calculate(
                 new StateSE2(
                         new StateR1(0, 0),
@@ -56,7 +56,7 @@ class FullStateControllerSE2Test implements Timeless {
     @Test
     void testFar() {
         FullStateControllerSE2 c = ControllerFactorySE2.test2(logger);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         // no velocity, no feedforward
         VelocityControlSE2 t = c.calculate(
                 new StateSE2(
@@ -81,7 +81,7 @@ class FullStateControllerSE2Test implements Timeless {
     @Test
     void testFast() {
         FullStateControllerSE2 c = ControllerFactorySE2.test2(logger);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         VelocityControlSE2 t = c.calculate(
                 new StateSE2(
                         new StateR1(0, 0),
@@ -106,7 +106,7 @@ class FullStateControllerSE2Test implements Timeless {
     @Test
     void testOnTrack() {
         FullStateControllerSE2 c = ControllerFactorySE2.test2(logger);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         VelocityControlSE2 t = c.calculate(
                 new StateSE2(
                         new StateR1(0, 0),
@@ -130,7 +130,7 @@ class FullStateControllerSE2Test implements Timeless {
     @Test
     void testAllAxes() {
         FullStateControllerSE2 c = ControllerFactorySE2.test2(logger);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         // none of these have any velocity so there's no feedforward.
         VelocityControlSE2 t = c.calculate(
                 new StateSE2(
@@ -155,7 +155,7 @@ class FullStateControllerSE2Test implements Timeless {
     @Test
     void testRotation() {
         FullStateControllerSE2 c = ControllerFactorySE2.test2(logger);
-        assertFalse(c.atReference());
+        assertTrue(c.atReference());
         VelocityControlSE2 t = c.calculate(
                 new StateSE2(
                         new StateR1(0, 0),

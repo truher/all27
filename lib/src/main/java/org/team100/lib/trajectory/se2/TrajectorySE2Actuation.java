@@ -19,4 +19,7 @@ public interface TrajectorySE2Actuation {
 
     /** Time is at or beyond the trajectory duration. */
     boolean isDone(double timeS);
+
+    /** end time minus start time */
+    double duration();
 }

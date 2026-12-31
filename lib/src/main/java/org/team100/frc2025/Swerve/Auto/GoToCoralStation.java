@@ -12,6 +12,7 @@ import org.team100.lib.geometry.se2_universal_cover.WindingPose2d;
 import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.localization.map.FieldSymmetry;
 import org.team100.lib.path.se2.PathSE2Factory;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
 import org.team100.lib.trajectory.se2.TrajectorySE2;
 import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
@@ -19,7 +20,6 @@ import org.team100.lib.trajectory.se2.TrajectorySE2Factory;
 import org.team100.lib.trajectory.se2.TrajectorySE2Planner;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraint;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraintFactory;
-import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 
@@ -27,7 +27,7 @@ import org.wpilib.math.geometry.Translation2d;
  * Function to supply a rest-to-rest trajectory from the given starting point to
  * the coral station.
  */
-public class GoToCoralStation implements Function<Pose2d, TrajectorySE2Actuation> {
+public class GoToCoralStation implements Function<StateSE2, TrajectorySE2Actuation> {
     private final double m_scale;
     private final FieldSymmetry m_symmetry;
     private final CoralStation m_station;
@@ -48,7 +48,7 @@ public class GoToCoralStation implements Function<Pose2d, TrajectorySE2Actuation
     }
 
     @Override
-    public TrajectorySE2 apply(Pose2d currentPose) {
+    public TrajectorySE2Actuation apply(StateSE2 state) {
         WindingPose2d goal = m_station.pose();
         double scaleAdjust = switch (m_station) {
             case LEFT -> m_scale;
@@ -56,7 +56,7 @@ public class GoToCoralStation implements Function<Pose2d, TrajectorySE2Actuation
             default -> throw new IllegalArgumentException("invalid station");
         };
 
-        Translation2d currTranslation = currentPose.getTranslation();
+        Translation2d currTranslation = state.translation();
         Optional<Rotation2d> courseToGoal = goal.getTranslation().minus(currTranslation).getAngle();
         if (courseToGoal.isEmpty())
             return new TrajectorySE2();
@@ -64,7 +64,7 @@ public class GoToCoralStation implements Function<Pose2d, TrajectorySE2Actuation
                 courseToGoal.get(), courseToGoal.get().rotateBy(Rotation2d.fromDegrees(-90)), scaleAdjust);
 
         List<WindingWaypointSE2> waypoints = new ArrayList<>();
-        waypoints.add(new WindingWaypointSE2(new WindingPose2d(currentPose),
+        waypoints.add(new WindingWaypointSE2(new WindingPose2d(state),
                 DirectionSE2.irrotational(newInitialSpline.get()), 1));
         waypoints.add(new WindingWaypointSE2(goal, DirectionSE2.irrotational(courseToGoal.get()), 1));
 

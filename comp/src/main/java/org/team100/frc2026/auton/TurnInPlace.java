@@ -10,10 +10,11 @@ import org.team100.lib.geometry.se2_universal_cover.WindingPose2d;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.profile.se2.HolonomicProfileFactory;
 import org.team100.lib.profile.se2_universal_cover.WindingProfileSE2;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.SubsystemSE2;
 import org.team100.lib.subsystems.se2.commands.DriveToWindingPose2dWithProfile;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
-import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.wpilib.command2.Command;
 import org.wpilib.math.geometry.Pose2d;
 
@@ -59,7 +60,7 @@ public class TurnInPlace implements AnnotatedCommand {
     }
 
     @Override
-    public List<Function<Pose2d, TrajectorySE2>> trajectoryFns() {
+    public List<Function<StateSE2, TrajectorySE2Actuation>> trajectoryFns() {
         // No trajectory to show for this command.
         return List.of();
     }

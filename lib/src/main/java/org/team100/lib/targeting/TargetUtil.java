@@ -59,7 +59,7 @@ public class TargetUtil {
             // If there's no robot motion, there's no target motion.
             return 0;
         }
-        Translation2d robot = state.pose().getTranslation();
+        Translation2d robot = state.translation();
         Translation2d robotToTarget = target.minus(robot);
         Rotation2d course = velocity.angle().get();
         double speedM_S = velocity.norm();

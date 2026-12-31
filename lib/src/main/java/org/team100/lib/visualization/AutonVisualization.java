@@ -12,7 +12,8 @@ import org.team100.lib.logging.Level;
 import org.team100.lib.logging.LogPoller;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.logging.LoggerFactory.StructArrayLogger;
-import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.state.StateSE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.math.geometry.Pose2d;
@@ -89,7 +90,7 @@ public class AutonVisualization {
             return;
         }
         poseSamples.add(startPose);
-        List<Function<Pose2d, TrajectorySE2>> tfns = cmd.trajectoryFns();
+        List<Function<StateSE2, TrajectorySE2Actuation>> tfns = cmd.trajectoryFns();
         if (tfns.isEmpty()) {
             clear();
             if (DEBUG)
@@ -98,15 +99,15 @@ public class AutonVisualization {
         }
 
         List<Pose2d> pointList = new ArrayList<>();
-        for (Function<Pose2d, TrajectorySE2> tfn : tfns) {
-            TrajectorySE2 t = tfn.apply(startPose);
+        for (Function<StateSE2, TrajectorySE2Actuation> tfn : tfns) {
+            TrajectorySE2Actuation t = tfn.apply(new StateSE2(startPose));
             // Use startPose here so that the next trajectory starts in the right place.
-            startPose = t.getLastPoint().point().point().waypoint().pose().pose2d();
+            startPose = t.getLastControl().pose();
             poseSamples.add(startPose);
 
             // Sample the path at 4 Hz.
             for (double time = 0; time < t.duration(); time += 0.25) {
-                WindingPose2d pose = t.sample(time).point().point().waypoint().pose();
+                WindingPose2d pose = t.sampleControl(time).windingPose();
                 poseSamples.add(pose.pose2d());
                 if (DEBUG)
                     System.out.printf("AutonVisualization: sample %f %s\n", time, pose);

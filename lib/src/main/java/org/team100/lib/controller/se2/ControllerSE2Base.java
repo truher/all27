@@ -13,7 +13,6 @@ import org.team100.lib.logging.LoggerFactory.VelocitySE2Logger;
 import org.team100.lib.state.ControlSE2;
 import org.team100.lib.state.StateSE2;
 import org.team100.lib.state.VelocityControlSE2;
-
 import org.wpilib.math.geometry.Rotation2d;
 
 /**
@@ -105,10 +104,16 @@ public abstract class ControllerSE2Base implements ControllerSE2 {
     @Override
     public boolean atReference() {
         if (m_positionError == null || m_velocityError == null)
-            return false;
+            return true;
         boolean atReference1 = positionOK(m_positionError) && velocityOK(m_velocityError);
         m_log_atReference.log(() -> atReference1);
         return atReference1;
+    }
+
+    @Override
+    public void init() {
+        m_positionError = null;
+        m_velocityError = null;
     }
 
     /** True if cartesian and rotation position errors are within tolerance. */

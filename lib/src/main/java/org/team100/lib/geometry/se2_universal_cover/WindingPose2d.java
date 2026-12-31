@@ -1,6 +1,7 @@
 package org.team100.lib.geometry.se2_universal_cover;
 
 import org.team100.lib.geometry.GeometryUtil;
+import org.team100.lib.state.StateSE2;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
@@ -24,6 +25,10 @@ public class WindingPose2d implements Interpolatable<WindingPose2d> {
     /** Lift the pose into ~SE(2) using the overlapping sheet */
     public WindingPose2d(Pose2d p) {
         this(p.getTranslation(), p.getRotation().getRadians());
+    }
+
+    public WindingPose2d(StateSE2 s) {
+        this(s.pose());
     }
 
     public WindingPose2d(double x, double y, double r) {

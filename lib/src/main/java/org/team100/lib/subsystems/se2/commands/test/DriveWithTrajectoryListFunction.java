@@ -8,11 +8,11 @@ import org.team100.lib.commands.MoveAndHold;
 import org.team100.lib.controller.se2.ControllerSE2;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.reference.se2.TrajectoryReferenceSE2;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.VelocitySubsystemSE2;
 import org.team100.lib.subsystems.se2.commands.helper.VelocityReferenceControllerSE2;
 import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.visualization.TrajectoryVisualization;
-import org.wpilib.math.geometry.Pose2d;
 
 /**
  * Follow a list of trajectories created at initialization time, given the pose
@@ -27,7 +27,7 @@ public class DriveWithTrajectoryListFunction extends MoveAndHold {
     private final LoggerFactory m_log;
     private final VelocitySubsystemSE2 m_drive;
     private final ControllerSE2 m_controller;
-    private final Function<Pose2d, List<TrajectorySE2Actuation>> m_trajectories;
+    private final Function<StateSE2, List<TrajectorySE2Actuation>> m_trajectories;
     private final TrajectoryVisualization m_viz;
 
     private Iterator<TrajectorySE2Actuation> m_trajectoryIter;
@@ -37,7 +37,7 @@ public class DriveWithTrajectoryListFunction extends MoveAndHold {
             LoggerFactory parent,
             VelocitySubsystemSE2 swerve,
             ControllerSE2 controller,
-            Function<Pose2d, List<TrajectorySE2Actuation>> trajectories,
+            Function<StateSE2, List<TrajectorySE2Actuation>> trajectories,
             TrajectoryVisualization viz) {
         m_log = parent.type(this);
         m_drive = swerve;
@@ -49,7 +49,7 @@ public class DriveWithTrajectoryListFunction extends MoveAndHold {
 
     @Override
     public void initialize() {
-        m_trajectoryIter = m_trajectories.apply(m_drive.getState().pose()).iterator();
+        m_trajectoryIter = m_trajectories.apply(m_drive.getState()).iterator();
         m_referenceController = null;
     }
 
@@ -81,7 +81,8 @@ public class DriveWithTrajectoryListFunction extends MoveAndHold {
 
     @Override
     public double toGo() {
-        return (m_referenceController == null) ? 0 : m_referenceController.toGo();
+                if (m_referenceController == null) return 0;        return m_referenceController.toGo();
+
     }
 
     @Override

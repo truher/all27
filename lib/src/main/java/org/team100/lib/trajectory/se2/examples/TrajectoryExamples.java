@@ -8,10 +8,11 @@ import org.team100.lib.geometry.se2.DirectionSE2;
 import org.team100.lib.geometry.se2_universal_cover.WindingPose2d;
 import org.team100.lib.geometry.se2_universal_cover.WindingTransform2d;
 import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.targeting.TargetUtil;
 import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.trajectory.se2.TrajectorySE2Planner;
-import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Transform2d;
 
@@ -25,7 +26,7 @@ public class TrajectoryExamples {
     }
 
     /** A square counterclockwise starting with +x. */
-    public List<TrajectorySE2> square(Pose2d p0) {
+    public List<TrajectorySE2> square(StateSE2 p0) {
         WindingPose2d p1 = new WindingPose2d(p0).plus(new WindingTransform2d(1, 0, 0));
         WindingPose2d p2 = new WindingPose2d(p0).plus(new WindingTransform2d(1, 1, 0));
         WindingPose2d p3 = new WindingPose2d(p0).plus(new WindingTransform2d(0, 1, 0));
@@ -37,17 +38,24 @@ public class TrajectoryExamples {
     }
 
     /** Make a square that gets a reset starting point at each corner. */
-    public List<Function<Pose2d, TrajectorySE2>> permissiveSquare() {
+    public List<Function<StateSE2, TrajectorySE2Actuation>> permissiveSquare() {
         return List.of(
-                x -> restToRest(new WindingPose2d(x), new WindingPose2d(x.plus(new Transform2d(1, 0, Rotation2d.ZERO)))),
-                x -> restToRest(new WindingPose2d(x), new WindingPose2d(x.plus(new Transform2d(0, 1, Rotation2d.ZERO)))),
-                x -> restToRest(new WindingPose2d(x), new WindingPose2d(x.plus(new Transform2d(-1, 0, Rotation2d.ZERO)))),
-                x -> restToRest(new WindingPose2d(x),
-                        new WindingPose2d(x.plus(new Transform2d(0, -1, Rotation2d.ZERO)))));
+                x -> restToRest(
+                        new WindingPose2d(x),
+                        new WindingPose2d(x.pose().plus(new Transform2d(1, 0, Rotation2d.ZERO)))),
+                x -> restToRest(
+                        new WindingPose2d(x),
+                        new WindingPose2d(x.pose().plus(new Transform2d(0, 1, Rotation2d.ZERO)))),
+                x -> restToRest(
+                        new WindingPose2d(x),
+                        new WindingPose2d(x.pose().plus(new Transform2d(-1, 0, Rotation2d.ZERO)))),
+                x -> restToRest(
+                        new WindingPose2d(x),
+                        new WindingPose2d(x.pose().plus(new Transform2d(0, -1, Rotation2d.ZERO)))));
     }
 
     /** From current to x+1 */
-    public TrajectorySE2 line(Pose2d initial) {
+    public TrajectorySE2 line(StateSE2 initial) {
         return restToRest(
                 new WindingPose2d(initial),
                 new WindingPose2d(initial).plus(new WindingTransform2d(1, 0, 0)));

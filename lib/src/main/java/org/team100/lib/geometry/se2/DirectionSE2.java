@@ -1,11 +1,10 @@
 package org.team100.lib.geometry.se2;
 
 import org.team100.lib.util.Math100;
-
-import org.wpilib.math.linalg.VecBuilder;
-import org.wpilib.math.linalg.Vector;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Twist2d;
+import org.wpilib.math.linalg.VecBuilder;
+import org.wpilib.math.linalg.Vector;
 import org.wpilib.math.numbers.N2;
 
 /**
@@ -34,6 +33,10 @@ public class DirectionSE2 {
         x = px / h;
         y = py / h;
         theta = ptheta / h;
+    }
+
+    public DirectionSE2(VelocitySE2 v) {
+        this(v.x(), v.y(), v.theta());
     }
 
     public Twist2d minus(DirectionSE2 other) {

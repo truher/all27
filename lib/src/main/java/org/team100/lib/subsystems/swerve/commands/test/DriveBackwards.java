@@ -38,7 +38,8 @@ public class DriveBackwards extends Command {
     }
 
     public boolean isDone() {
-        return m_drive.getState().pose().getTranslation().minus(m_startingPose.getTranslation()).getNorm() >= m_length;
+        return m_drive.getState().translation()
+                .minus(m_startingPose.getTranslation()).getNorm() >= m_length;
     }
 
     @Override

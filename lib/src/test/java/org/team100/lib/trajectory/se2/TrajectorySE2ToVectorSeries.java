@@ -4,9 +4,9 @@ import java.util.List;
 
 import org.jfree.data.xy.VectorSeries;
 import org.jfree.data.xy.XYSeries;
+import org.team100.lib.geometry.se2_universal_cover.WindingPose2d;
 import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.state.ControlSE2;
-
 import org.wpilib.math.geometry.Rotation2d;
 
 public class TrajectorySE2ToVectorSeries {
@@ -26,23 +26,23 @@ public class TrajectorySE2ToVectorSeries {
     }
 
     /** Maps x to x, y to y */
-    public List<VectorSeries> convert(TrajectorySE2 t) {
+    public List<VectorSeries> convert(TrajectorySE2Actuation t) {
         VectorSeries s = new VectorSeries("trajectory");
         double duration = t.duration();
         if (DEBUG)
             System.out.printf("duration %f\n", duration);
         double dt = duration / POINTS;
         for (double time = 0; time < duration; time += dt) {
-            TrajectorySE2Entry p = t.sample(time);
-            WindingWaypointSE2 pp = p.point().point().waypoint();
-            double x = pp.pose().getTranslation().getX();
-            double y = pp.pose().getTranslation().getY();
-            Rotation2d heading = new Rotation2d(pp.pose().getRotation());
+            ControlSE2 p = t.sampleControl(time);
+            WindingPose2d pose = p.windingPose();
+            double x = pose.getTranslation().getX();
+            double y = pose.getTranslation().getY();
+            Rotation2d heading = new Rotation2d(pose.getRotation());
             double dx = m_scale * heading.getCos();
             double dy = m_scale * heading.getSin();
             s.add(x, y, dx, dy);
             if (DEBUG)
-                System.out.printf("TrajectorySE2ToVectorSeries: t %f pp %s\n", time, pp);
+                System.out.printf("TrajectorySE2ToVectorSeries: t %f pp %s\n", time, pose);
         }
         return List.of(s);
     }

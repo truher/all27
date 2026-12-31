@@ -17,9 +17,11 @@ import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.localization.map.FieldSymmetry;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.path.se2.PathSE2Factory;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.commands.DriveWithTrajectoryFunction;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
 import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.trajectory.se2.TrajectorySE2Factory;
 import org.team100.lib.trajectory.se2.TrajectorySE2Planner;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraint;
@@ -95,7 +97,7 @@ public class LeftBumpFullSweepAuton implements AnnotatedCommand {
         return "Full Sweep from Left Bump";
     }
 
-    TrajectorySE2 t1(Pose2d startingPose) {
+    TrajectorySE2Actuation t1(StateSE2 startingPose) {
         List<WindingWaypointSE2> waypoints = List.of(
                 new WindingWaypointSE2(new WindingPose2d(startingPose),
                         new DirectionSE2(1, -0.2, 0), 1),
@@ -112,7 +114,7 @@ public class LeftBumpFullSweepAuton implements AnnotatedCommand {
         return planner.restToRest(symmetry.imageExclusive(waypoints));
     }
 
-    TrajectorySE2 t2(Pose2d startingPose) {
+    TrajectorySE2 t2(StateSE2 startingPose) {
         List<WindingWaypointSE2> waypoints = List.of(
                 new WindingWaypointSE2(new WindingPose2d(startingPose),
                         new DirectionSE2(1, -0.2, 0), 1),
@@ -134,7 +136,7 @@ public class LeftBumpFullSweepAuton implements AnnotatedCommand {
     }
 
     @Override
-    public List<Function<Pose2d, TrajectorySE2>> trajectoryFns() {
+    public List<Function<StateSE2, TrajectorySE2Actuation>> trajectoryFns() {
         return List.of(this::t1, this::t2);
     }
 

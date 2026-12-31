@@ -12,9 +12,10 @@ import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.localization.map.FieldSymmetry;
 import org.team100.lib.logging.LoggerFactory;
 import org.team100.lib.path.se2.PathSE2Factory;
+import org.team100.lib.state.StateSE2;
 import org.team100.lib.subsystems.se2.commands.DriveWithTrajectoryFunction;
 import org.team100.lib.subsystems.swerve.kinodynamics.SwerveKinodynamics;
-import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.team100.lib.trajectory.se2.TrajectorySE2Factory;
 import org.team100.lib.trajectory.se2.TrajectorySE2Planner;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraintFactory;
@@ -60,7 +61,7 @@ public class RightTrenchLeave implements AnnotatedCommand {
         return "Right Trench Leave";
     }
 
-    TrajectorySE2 t1(Pose2d startingPose) {
+    TrajectorySE2Actuation t1(StateSE2 startingPose) {
         List<WindingWaypointSE2> waypoints = List.of(
                 new WindingWaypointSE2(
                         new WindingPose2d(startingPose),
@@ -84,7 +85,7 @@ public class RightTrenchLeave implements AnnotatedCommand {
     }
 
     @Override
-    public List<Function<Pose2d, TrajectorySE2>> trajectoryFns() {
+    public List<Function<StateSE2, TrajectorySE2Actuation>> trajectoryFns() {
         return List.of(this::t1);
     }
 }

@@ -5,7 +5,8 @@ import java.util.function.Function;
 
 import org.team100.lib.config.AnnotatedCommand;
 import org.team100.lib.localization.map.FieldSymmetry;
-import org.team100.lib.trajectory.se2.TrajectorySE2;
+import org.team100.lib.state.StateSE2;
+import org.team100.lib.trajectory.se2.TrajectorySE2Actuation;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
 import org.wpilib.math.geometry.Pose2d;
@@ -37,7 +38,7 @@ public class DoNothing implements AnnotatedCommand {
     }
 
     @Override
-    public List<Function<Pose2d, TrajectorySE2>> trajectoryFns() {
+    public List<Function<StateSE2, TrajectorySE2Actuation>> trajectoryFns() {
         return List.of();
     }
 }
