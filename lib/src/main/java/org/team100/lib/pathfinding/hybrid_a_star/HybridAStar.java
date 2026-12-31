@@ -62,12 +62,12 @@ public class HybridAStar {
                 new AccelerationR2(-MAX_ACCEL, 0),
                 new AccelerationR2(MAX_ACCEL, 0),
                 new AccelerationR2(0, -MAX_ACCEL),
-                new AccelerationR2(0, MAX_ACCEL)
+                new AccelerationR2(0, MAX_ACCEL),
         // diagonals are not worth the effort
-        // new AccelerationR2(-MAX_ACCEL / Math.sqrt(2), -MAX_ACCEL / Math.sqrt(2)),
-        // new AccelerationR2(MAX_ACCEL / Math.sqrt(2), -MAX_ACCEL / Math.sqrt(2)),
-        // new AccelerationR2(-MAX_ACCEL / Math.sqrt(2), MAX_ACCEL / Math.sqrt(2)),
-        // new AccelerationR2(MAX_ACCEL / Math.sqrt(2), MAX_ACCEL / Math.sqrt(2))
+        new AccelerationR2(-MAX_ACCEL / Math.sqrt(2), -MAX_ACCEL / Math.sqrt(2)),
+        new AccelerationR2(MAX_ACCEL / Math.sqrt(2), -MAX_ACCEL / Math.sqrt(2)),
+        new AccelerationR2(-MAX_ACCEL / Math.sqrt(2), MAX_ACCEL / Math.sqrt(2)),
+        new AccelerationR2(MAX_ACCEL / Math.sqrt(2), MAX_ACCEL / Math.sqrt(2))
         );
     }
 
