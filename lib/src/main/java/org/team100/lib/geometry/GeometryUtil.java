@@ -495,6 +495,20 @@ public class GeometryUtil {
                 x0.getRotation().plus(new Rotation2d(v.theta() * dt)));
     }
 
+    /**
+     * Return a translation which represents the perpendicular direction,
+     * pointing to the right.
+     * 
+     * t = (y, -x)/norm
+     */
+    public static Translation2d unitNormal(Translation2d t) {
+        return normalize(new Translation2d(t.getY(), -t.getX()));
+    }
+
+    public static Translation2d normalize(Translation2d t) {
+        return t.div(t.getNorm());
+    }
+
     /////////////////////////////////////////////////////////////////
     ///
     /// DANGER ZONE

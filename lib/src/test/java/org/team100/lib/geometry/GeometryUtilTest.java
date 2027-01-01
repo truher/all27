@@ -12,6 +12,7 @@ import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.geometry.Translation3d;
 import org.wpilib.math.geometry.Twist2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
@@ -176,5 +177,12 @@ class GeometryUtilTest {
         // constant accel for 1 sec => x is 0.5 m.
         Pose2d x1 = GeometryUtil.evolve(x0, v0, a, dt);
         TestUtil.verify(new Pose2d(0.5, 0, Rotation2d.ZERO), x1);
+    }
+
+    @Test
+    void testUnitNormal() {
+        Translation2d t = new Translation2d(1, 0);
+        Translation2d n = GeometryUtil.unitNormal(t);
+        TestUtil.verify(new Translation2d(0, -1), n);
     }
 }

@@ -5,7 +5,7 @@ import java.util.function.Function;
 
 import org.wpilib.math.geometry.Translation2d;
 
-/** Yields the centroid of the translations. */
+/** Yields the centroid (the 2d mean) of the translations. */
 public class CentroidR2 implements Function<Collection<Translation2d>, Translation2d> {
     @Override
     public Translation2d apply(Collection<Translation2d> c) {
