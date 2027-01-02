@@ -102,4 +102,29 @@ public class ConvexPolygonTest {
                 new Translation2d(0, 1));
         assertFalse(ConvexPolygon.isConvex(tlist));
     }
+
+    @Test
+    void testContains() {
+        List<Translation2d> tlist = List.of(
+                new Translation2d(0, 0),
+                new Translation2d(1, 0),
+                new Translation2d(1, 1),
+                new Translation2d(0, 1));
+        ConvexPolygon s = new ConvexPolygon(tlist);
+        assertTrue(s.contains(new Translation2d(0.0, 0.0)));
+        assertTrue(s.contains(new Translation2d(0.5, 0.5)));
+        assertFalse(s.contains(new Translation2d(1.5, 0.5)));
+    }
+
+    @Test
+    void testBox() {
+        ConvexPolygon s = new ConvexPolygon(
+                new BoxR2(
+                        new Translation2d(0, 0),
+                        new Translation2d(1, 1)));
+        TestUtil.verify(new Translation2d(0, 0), s.get(0));
+        TestUtil.verify(new Translation2d(1, 0), s.get(1));
+        TestUtil.verify(new Translation2d(1, 1), s.get(2));
+        TestUtil.verify(new Translation2d(0, 1), s.get(3));
+    }
 }

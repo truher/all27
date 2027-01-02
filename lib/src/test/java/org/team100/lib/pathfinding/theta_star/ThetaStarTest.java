@@ -1,15 +1,19 @@
 package org.team100.lib.pathfinding.theta_star;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import org.team100.lib.geometry.r2.BoxR2;
 import org.team100.lib.geometry.se2.DirectionSE2;
 import org.team100.lib.geometry.se2_universal_cover.WindingPose2d;
 import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.path.se2.PathSE2;
 import org.team100.lib.path.se2.PathSE2Factory;
 import org.team100.lib.pathfinding.Grid2026;
+import org.team100.lib.pathfinding.MapR2;
 import org.team100.lib.spline.se2.SplineSE2;
 import org.team100.lib.spline.se2.SplineSE2Factory;
 import org.team100.lib.trajectory.se2.TrajectorySE2;
@@ -19,74 +23,114 @@ import org.team100.lib.trajectory.se2.constraint.ConstantConstraint;
 import org.team100.lib.trajectory.se2.constraint.TimingConstraint;
 import org.team100.lib.util.ChartUtil;
 import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.shape.Rectangle2d;
 
 public class ThetaStarTest {
+    private static final boolean DEBUG = false;
+
     @Test
     void test0() {
-        int[][] grid = {
-                { 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0 },
-                { 0, 1, 1, 1, 0 },
-                { 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0 }
+        MapR2 map = new MapR2() {
+            Rectangle2d r = new Rectangle2d(
+                    new Translation2d(0.2, 0.4),
+                    new Translation2d(0.8, 0.6));
+
+            @Override
+            public boolean blocked(double x, double y) {
+                return r.contains(new Translation2d(x, y));
+            }
         };
-        ThetaStar th = new ThetaStar(new Grid(grid), new Bresenham());
+        ThetaStar th = new ThetaStar(
+                new Grid(
+                        map,
+                        new BoxR2(new Translation2d(0, 0), new Translation2d(1, 1)),
+                        0.2),
+                new Bresenham());
         List<Point> path = th.search(1, 1, 3, 4);
-        System.out.println(path);
-        Draw.draw(th.grid, path);
+        if (DEBUG) {
+            System.out.println(path);
+            Draw.draw(th.grid, path);
+        }
     }
 
     @Test
     void test1() {
-        int[][] grid = {
-                { 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0 },
-                { 0, 1, 1, 1, 0 },
-                { 0, 0, 0, 0, 0 },
-                { 0, 0, 0, 0, 0 }
+        MapR2 map = new MapR2() {
+            Rectangle2d r = new Rectangle2d(
+                    new Translation2d(0.2, 0.4),
+                    new Translation2d(0.8, 0.6));
+
+            @Override
+            public boolean blocked(double x, double y) {
+                return r.contains(new Translation2d(x, y));
+            }
         };
-        ThetaStar th = new ThetaStar(new Grid(grid), new DDA());
+        ThetaStar th = new ThetaStar(
+                new Grid(
+                        map,
+                        new BoxR2(new Translation2d(0, 0), new Translation2d(1, 1)),
+                        0.2),
+                new DDA());
         List<Point> path = th.search(1, 1, 3, 4);
-        System.out.println(path);
-        Draw.draw(th.grid, path);
+        if (DEBUG) {
+            System.out.println(path);
+            Draw.draw(th.grid, path);
+        }
     }
 
     @Test
     void testPerformance() {
-        // int xmax = 160;
-        // int ymax = 80;
-        int xmax = 80;
-        int ymax = 40;
-        int[][] grid = new int[ymax][xmax];
-        ThetaStar th = new ThetaStar(new Grid(grid), new DDA());
+        MapR2 map = new MapR2() {
+            @Override
+            public boolean blocked(double x, double y) {
+                return false;
+            }
+        };
+        Grid grid2 = new Grid(
+                map,
+                new BoxR2(new Translation2d(0, 0), new Translation2d(16, 8)),
+                0.2);
+        assertEquals(80, grid2.cols());
+        assertEquals(40, grid2.rows());
+        ThetaStar th = new ThetaStar(grid2, new DDA());
         List<Point> path = new ArrayList<>();
         int N = 1000;
         long t0 = System.nanoTime();
         for (int i = 0; i < N; ++i) {
             // ET is proportional to area.
             // On my machine: 1.5 ms for 160x80, 0.4 ms for 80x40
-            path = th.search(0, 0, xmax - 1, ymax - 1);
+            path = th.search(0, 0, 79, 39);
         }
         long t1 = System.nanoTime();
-        System.out.printf("ET (sec) %f\n", (t1 - t0) / (1e9 * N));
-        System.out.println(path);
-        Draw.draw(th.grid, path);
+        if (DEBUG) {
+            System.out.printf("ET (sec) %f\n", (t1 - t0) / (1e9 * N));
+            System.out.println(path);
+            Draw.draw(th.grid, path);
+        }
     }
 
     @Test
     void test2026() {
         Grid2026 grid2026 = new Grid2026();
-        Grid grid = new Grid(grid2026.grid);
+        Grid grid = new Grid(
+                grid2026,
+                grid2026.extent(),
+                Grid2026.SCALE);
         ThetaStar th = new ThetaStar(grid, new DDA());
         FieldThetaStar fts = new FieldThetaStar(th, Grid2026.SCALE);
         List<Point> path = fts.search(new Translation2d(2, 3.5), new Translation2d(14, 4.5));
-        Draw.draw(grid, path);
+        if (DEBUG) {
+            Draw.draw(grid, path);
+        }
     }
 
     @Test
     void testPath() {
         Grid2026 grid2026 = new Grid2026();
-        Grid grid = new Grid(grid2026.grid);
+        Grid grid = new Grid(
+                grid2026,
+                grid2026.extent(),
+                Grid2026.SCALE);
         ThetaStar th = new ThetaStar(grid, new DDA());
         FieldThetaStar fts = new FieldThetaStar(th, Grid2026.SCALE);
         List<Translation2d> path = fts.fieldSearch(new Translation2d(2, 3.5), new Translation2d(14, 4.5));
@@ -123,8 +167,9 @@ public class ThetaStarTest {
         TrajectorySE2Factory tFactory = new TrajectorySE2Factory(constraints);
 
         TrajectorySE2 traj = tFactory.fromPath(pathSE2, 0, 0);
-        System.out.println(traj);
-
+        if (DEBUG) {
+            System.out.println(traj);
+        }
         ChartUtil.plotOverlay(new TrajectorySE2ToVectorSeries(0.1).convert(traj), 500);
 
     }

@@ -14,11 +14,11 @@ public class Draw {
      * Use Bresenham to draw a line between each point on the path.
      */
     public static void draw(Grid g, List<Point> path) {
-        char[][] output = new char[g.rows][g.cols];
-        for (int row = 0; row < g.rows; ++row) {
-            for (int col = 0; col < g.cols; ++col) {
+        char[][] output = new char[g.rows()][g.cols()];
+        for (int row = 0; row < g.rows(); ++row) {
+            for (int col = 0; col < g.cols(); ++col) {
                 // see https://www.compart.com/en/unicode/block/U+2580
-                if (!g.open(col, row)) {
+                if (g.blocked(col, row)) {
                     output[row][col] = '\u2588'; // solid block
                 } else {
                     output[row][col] = '\u2591'; // light shaded block
@@ -35,8 +35,8 @@ public class Draw {
         }
         System.out.println();
         // walk backwards in rows so that y is positive up
-        for (int row = g.rows - 1; row >= 0; --row) {
-            for (int col = 0; col < g.cols; ++col) {
+        for (int row = g.rows() - 1; row >= 0; --row) {
+            for (int col = 0; col < g.cols(); ++col) {
                 System.out.print(output[row][col]);
             }
             System.out.println();

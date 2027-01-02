@@ -22,18 +22,18 @@ public class ThetaStar {
     }
 
     public List<Point> search(int startX, int startY, int endX, int endY) {
-        if (!grid.open(startX, startY)) {
+        if (grid.blocked(startX, startY)) {
             if (DEBUG)
-                System.out.println("Start is impossible");
+                System.out.println("Start is blocked");
             return List.of();
         }
-        if (!grid.open(endX, endY)) {
+        if (grid.blocked(endX, endY)) {
             if (DEBUG)
-                System.out.println("End is impossible");
+                System.out.println("End is blocked");
             return List.of();
         }
         // Nodes are updated during the search.
-        Node[][] nodes = grid.nodes();
+        Node[][] nodes = Node.nodes(grid.rows(), grid.cols());
 
         // Queue of possible nodes, ranked by cost.
         PriorityQueue<Node> open = new PriorityQueue<>();
@@ -61,7 +61,7 @@ public class ThetaStar {
             for (int[] dir : DIRS) {
                 int nx = current.x + dir[0];
                 int ny = current.y + dir[1];
-                if (!grid.open(nx, ny)) {
+                if (grid.blocked(nx, ny)) {
                     // Can't occupy this cell.
                     continue;
                 }

@@ -16,7 +16,7 @@ public class Bresenham implements Visible {
         int err = dx - dy;
 
         while (true) {
-            if (!g.open(x0, y0)) {
+            if (g.blocked(x0, y0)) {
                 return false;
             }
             if (x0 == x1 && y0 == y1) {

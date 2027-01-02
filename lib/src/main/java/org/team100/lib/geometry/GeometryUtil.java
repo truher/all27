@@ -2,6 +2,7 @@ package org.team100.lib.geometry;
 
 import java.util.Optional;
 
+import org.team100.lib.geometry.r2.BoxR2;
 import org.team100.lib.geometry.se2.AccelerationSE2;
 import org.team100.lib.geometry.se2.DirectionSE2;
 import org.team100.lib.geometry.se2.VelocitySE2;
@@ -538,6 +539,10 @@ public class GeometryUtil {
 
     public static Rectangle2d offset(Rectangle2d r, double l) {
         return new Rectangle2d(r.getCenter(), r.getXWidth() + 2 * l, r.getYWidth() + 2 * l);
+    }
+
+    public static BoxR2 offset(BoxR2 r, double l) {
+        return new BoxR2(r.getCenter(), r.getWidth() + 2 * l, r.getHeight() + 2 * l);
     }
 
 }

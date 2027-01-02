@@ -57,7 +57,7 @@ public class DDA implements Visible {
                 return true;
             }
             
-            if (!g.open(mapX, mapY))
+            if (g.blocked(mapX, mapY))
                 return false;
         }
 

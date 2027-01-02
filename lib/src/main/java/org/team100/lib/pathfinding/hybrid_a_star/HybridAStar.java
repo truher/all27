@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.PriorityQueue;
 
 import org.team100.lib.geometry.r2.AccelerationR2;
+import org.team100.lib.pathfinding.MapR2;
 import org.team100.lib.state.ControlR1;
 import org.team100.lib.state.ControlR2;
 
@@ -48,10 +49,10 @@ public class HybridAStar {
     // TODO: maybe make it velocity dependent?
     private static final int OBSTACLE_CHECK_STEPS = 1;
 
-    private final CollisionChecker map;
+    private final MapR2 map;
     private final List<AccelerationR2> accelOptions;
 
-    public HybridAStar(CollisionChecker map) {
+    public HybridAStar(MapR2 map) {
         this.map = map;
         // the number of options has a very strong influence on runtime.
         // omitting the diagonals makes it take weird paths sometimes.
@@ -63,23 +64,22 @@ public class HybridAStar {
                 new AccelerationR2(MAX_ACCEL, 0),
                 new AccelerationR2(0, -MAX_ACCEL),
                 new AccelerationR2(0, MAX_ACCEL),
-        // diagonals are not worth the effort
-        new AccelerationR2(-MAX_ACCEL / Math.sqrt(2), -MAX_ACCEL / Math.sqrt(2)),
-        new AccelerationR2(MAX_ACCEL / Math.sqrt(2), -MAX_ACCEL / Math.sqrt(2)),
-        new AccelerationR2(-MAX_ACCEL / Math.sqrt(2), MAX_ACCEL / Math.sqrt(2)),
-        new AccelerationR2(MAX_ACCEL / Math.sqrt(2), MAX_ACCEL / Math.sqrt(2))
-        );
+                // diagonals
+                new AccelerationR2(-MAX_ACCEL / Math.sqrt(2), -MAX_ACCEL / Math.sqrt(2)),
+                new AccelerationR2(MAX_ACCEL / Math.sqrt(2), -MAX_ACCEL / Math.sqrt(2)),
+                new AccelerationR2(-MAX_ACCEL / Math.sqrt(2), MAX_ACCEL / Math.sqrt(2)),
+                new AccelerationR2(MAX_ACCEL / Math.sqrt(2), MAX_ACCEL / Math.sqrt(2)));
     }
 
     public List<TimedControlR2> findPath(State start, State end) {
-        if (!map.isCollisionFree(start.x, start.y)) {
+        if (map.blocked(start.x, start.y)) {
             if (DEBUG)
-                System.out.println("start is impossible");
+                System.out.println("start is blocked");
             return List.of();
         }
-        if (!map.isCollisionFree(end.x, end.y)) {
+        if (map.blocked(end.x, end.y)) {
             if (DEBUG)
-                System.out.println("end is impossible");
+                System.out.println("end is blocked");
             return List.of();
         }
 
@@ -143,13 +143,13 @@ public class HybridAStar {
     }
 
     // Sub-sample the motion step to prevent tunneling through thin walls
-    private static boolean isSegmentSafe(State s0, State s1, CollisionChecker map) {
+    private static boolean isSegmentSafe(State s0, State s1, MapR2 map) {
         // step backwards so that the first step checks the endpoint.
         for (int i = OBSTACLE_CHECK_STEPS; i > 0; i--) {
             double t = (double) i / OBSTACLE_CHECK_STEPS;
             double x = s0.x + t * (s1.x - s0.x);
             double y = s0.y + t * (s1.y - s0.y);
-            if (!map.isCollisionFree(x, y))
+            if (map.blocked(x, y))
                 return false;
         }
         return true;

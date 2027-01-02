@@ -16,6 +16,28 @@ public class ConvexPolygon {
             throw new IllegalArgumentException();
     }
 
+    public ConvexPolygon(BoxR2 r) {
+        this(r.getVertices());
+    }
+
+    /**
+     * True if the polygon (including its boundary) contains the point.
+     */
+    public boolean contains(Translation2d p) {
+        // A point is inside a CCW-sorted convex polygon if it is to the left of every
+        // segment.
+        int n = m_vertices.size();
+        for (int i = 0; i < n; i++) {
+            Translation2d v0 = m_vertices.get(i);
+            Translation2d v1 = m_vertices.get((i + 1) % n);
+            Translation2d e01 = v1.minus(v0);
+            Translation2d e12 = p.minus(v1);
+            if (e01.cross(e12) < 0)
+                return false;
+        }
+        return true;
+    }
+
     public int size() {
         return m_vertices.size();
     }

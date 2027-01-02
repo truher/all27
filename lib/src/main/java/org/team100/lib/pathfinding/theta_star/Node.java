@@ -40,4 +40,14 @@ class Node implements Comparable<Node> {
     public static double heuristic(Node a, Node b) {
         return distance(a, b);
     }
+
+    public static Node[][] nodes(int rows, int cols) {
+        Node[][] nodes = new Node[rows][cols];
+        for (int y = 0; y < rows; y++) {
+            for (int x = 0; x < cols; x++) {
+                nodes[y][x] = new Node(x, y);
+            }
+        }
+        return nodes;
+    }
 }
