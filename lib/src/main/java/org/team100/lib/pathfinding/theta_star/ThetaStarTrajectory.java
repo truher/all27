@@ -5,13 +5,13 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-import org.team100.lib.geometry.r2.BoxR2;
 import org.team100.lib.geometry.se2.DirectionSE2;
 import org.team100.lib.geometry.se2_universal_cover.WindingPose2d;
 import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.path.se2.PathSE2;
 import org.team100.lib.path.se2.PathSE2Factory;
 import org.team100.lib.pathfinding.Grid2026;
+import org.team100.lib.pathfinding.JordanCurveMapR2;
 import org.team100.lib.spline.se2.SplineSE2;
 import org.team100.lib.spline.se2.SplineSE2Factory;
 import org.team100.lib.state.StateSE2;
@@ -33,10 +33,10 @@ public class ThetaStarTrajectory implements Function<StateSE2, TrajectorySE2Actu
 
     public ThetaStarTrajectory(Supplier<Translation2d> end) {
         m_end = end;
-        Grid2026 grid2026 = new Grid2026();
+        JordanCurveMapR2 map = new JordanCurveMapR2(Grid2026.m_boundary, Grid2026.m_obstacles);
         Grid grid = new Grid(
-                grid2026,
-                new BoxR2(new Translation2d(0, 0), new Translation2d(16, 8)),
+                map,
+                Grid2026.extent,
                 Grid2026.SCALE);
         ThetaStar th = new ThetaStar(grid, new DDA());
         m_planner = new FieldThetaStar(th, Grid2026.SCALE);

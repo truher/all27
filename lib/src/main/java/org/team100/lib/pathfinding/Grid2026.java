@@ -12,7 +12,7 @@ import org.wpilib.math.geometry.Translation2d;
  * TODO: add bump cost.
  * Depot is unmodeled.
  */
-public class Grid2026 implements MapR2 {
+public class Grid2026 {
 
     /**
      * Size of a grid cell, this needs to match the smallest feature you care about.
@@ -24,6 +24,9 @@ public class Grid2026 implements MapR2 {
      */
     private static final double BUFFER = 0.4;
     // Actual sizes measured from Onshape.
+    public static final BoxR2 extent = new BoxR2(
+            new Translation2d(0, 0), new Translation2d(16.5, 8.1));
+
     private static final BoxR2 field = new BoxR2(
             new Translation2d(0, 0), new Translation2d(16.5, 8.1));
     private static final BoxR2 hub1 = new BoxR2(
@@ -48,41 +51,19 @@ public class Grid2026 implements MapR2 {
             new Translation2d(15.4, 4.7), new Translation2d(15.5, 4.7));
 
     // point is blocked if it is not contained
-    private final List<BoxR2> m_boundary;
+    public static final List<BoxR2> m_boundary = List.of(
+            GeometryUtil.offset(field, -1.0 * BUFFER));
+
     // point is blocked if it is contained
-    private final List<BoxR2> m_obstacles;
-
-    public Grid2026() {
-        m_boundary = List.of(
-                GeometryUtil.offset(field, -1.0 * BUFFER));
-        m_obstacles = List.of(
-                GeometryUtil.offset(hub1, BUFFER),
-                GeometryUtil.offset(hub2, BUFFER),
-                GeometryUtil.offset(trench1, BUFFER),
-                GeometryUtil.offset(trench2, BUFFER),
-                GeometryUtil.offset(trench3, BUFFER),
-                GeometryUtil.offset(trench4, BUFFER),
-                GeometryUtil.offset(tower1, BUFFER),
-                GeometryUtil.offset(tower2, BUFFER),
-                GeometryUtil.offset(tower3, BUFFER),
-                GeometryUtil.offset(tower4, BUFFER));
-    }
-
-    public BoxR2 extent() {
-        return new BoxR2(new Translation2d(0, 0), new Translation2d(16.5, 8.1));
-    }
-
-    @Override
-    public boolean blocked(double x, double y) {
-        Translation2d p = new Translation2d(x, y);
-        for (BoxR2 r : m_boundary) {
-            if (!r.contains(p))
-                return true;
-        }
-        for (BoxR2 r : m_obstacles) {
-            if (r.contains(p))
-                return true;
-        }
-        return false;
-    }
+    public static final List<BoxR2> m_obstacles = List.of(
+            GeometryUtil.offset(hub1, BUFFER),
+            GeometryUtil.offset(hub2, BUFFER),
+            GeometryUtil.offset(trench1, BUFFER),
+            GeometryUtil.offset(trench2, BUFFER),
+            GeometryUtil.offset(trench3, BUFFER),
+            GeometryUtil.offset(trench4, BUFFER),
+            GeometryUtil.offset(tower1, BUFFER),
+            GeometryUtil.offset(tower2, BUFFER),
+            GeometryUtil.offset(tower3, BUFFER),
+            GeometryUtil.offset(tower4, BUFFER));
 }

@@ -6,7 +6,7 @@ import org.team100.lib.geometry.r1.BoxR1;
 import org.wpilib.math.geometry.Translation2d;
 
 /** A box in R2 is a rectangle which is always aligned to the axes */
-public class BoxR2 {
+public class BoxR2 implements JordanCurve {
     private final Translation2d m_center;
     private final double m_width;
     private final double m_height;
@@ -60,7 +60,7 @@ public class BoxR2 {
                 new Translation2d(m_center.getX() - m_width / 2, m_center.getY() + m_height / 2));
     }
 
-    /** True if the box (including its boundary) contains the point */
+    @Override
     public boolean contains(Translation2d p) {
         return p.getX() >= (m_center.getX() - m_width / 2)
                 && p.getX() <= (m_center.getX() + m_width / 2)

@@ -1,5 +1,7 @@
 package org.team100.lib.pathfinding.hybrid_a_star;
 
+import org.wpilib.math.geometry.Translation2d;
+
 public class State {
     public final double t, x, y, vx, vy;
 
@@ -9,6 +11,10 @@ public class State {
         this.y = y;
         this.vx = vx;
         this.vy = vy;
+    }
+
+    public Translation2d translation() {
+        return new Translation2d(x, y);
     }
 
     @Override

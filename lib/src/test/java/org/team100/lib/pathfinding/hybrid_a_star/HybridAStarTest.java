@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.team100.lib.pathfinding.Grid2026;
+import org.team100.lib.pathfinding.JordanCurveMapR2;
 import org.team100.lib.pathfinding.MapR2;
 
 public class HybridAStarTest {
@@ -16,7 +17,7 @@ public class HybridAStarTest {
         State goal = new State(0, 5.0, 5.0, 0.0, 0.0); // Stop at (5, 5)
 
         // Obstacle wall at x = 2.5, y < 3.5
-        MapR2 map = (x, y) -> !(Math.abs(x - 2.5) < 0.3 && y < 3.5);
+        MapR2 map = (p) -> !(Math.abs(p.getX() - 2.5) < 0.3 && p.getY() < 3.5);
 
         HybridAStar solver = new HybridAStar(map);
         List<TimedControlR2> trajectory = solver.findPath(start, goal);
@@ -37,7 +38,7 @@ public class HybridAStarTest {
         // end state t is ignored
         State goal = new State(0, 14.0, 4.5, 0.0, 0.0);
 
-        MapR2 map = new Grid2026();
+        MapR2 map = new JordanCurveMapR2(Grid2026.m_boundary, Grid2026.m_obstacles);
 
         HybridAStar solver = new HybridAStar(map);
         List<TimedControlR2> trajectory = solver.findPath(start, goal);
@@ -58,7 +59,7 @@ public class HybridAStarTest {
         // end state t is ignored
         State goal = new State(0, 14.0, 4.5, 0.0, 0.0);
 
-        MapR2 map = new Grid2026();
+        MapR2 map = new JordanCurveMapR2(Grid2026.m_boundary, Grid2026.m_obstacles);
 
         HybridAStar solver = new HybridAStar(map);
 

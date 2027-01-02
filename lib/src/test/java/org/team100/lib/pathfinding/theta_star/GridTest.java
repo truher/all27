@@ -23,8 +23,8 @@ public class GridTest {
                     new Translation2d(0.6, 0.8));
 
             @Override
-            public boolean blocked(double x, double y) {
-                return r.contains(new Translation2d(x, y));
+            public boolean blocked(Translation2d p) {
+                return r.contains(p);
             }
         };
         BoxR2 extent = new BoxR2(new Translation2d(0, 0), new Translation2d(1, 1));

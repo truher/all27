@@ -13,6 +13,7 @@ import org.team100.lib.geometry.se2_universal_cover.WindingWaypointSE2;
 import org.team100.lib.path.se2.PathSE2;
 import org.team100.lib.path.se2.PathSE2Factory;
 import org.team100.lib.pathfinding.Grid2026;
+import org.team100.lib.pathfinding.JordanCurveMapR2;
 import org.team100.lib.pathfinding.MapR2;
 import org.team100.lib.spline.se2.SplineSE2;
 import org.team100.lib.spline.se2.SplineSE2Factory;
@@ -36,8 +37,8 @@ public class ThetaStarTest {
                     new Translation2d(0.8, 0.6));
 
             @Override
-            public boolean blocked(double x, double y) {
-                return r.contains(new Translation2d(x, y));
+            public boolean blocked(Translation2d p) {
+                return r.contains(p);
             }
         };
         ThetaStar th = new ThetaStar(
@@ -61,8 +62,8 @@ public class ThetaStarTest {
                     new Translation2d(0.8, 0.6));
 
             @Override
-            public boolean blocked(double x, double y) {
-                return r.contains(new Translation2d(x, y));
+            public boolean blocked(Translation2d p) {
+                return r.contains(p);
             }
         };
         ThetaStar th = new ThetaStar(
@@ -82,7 +83,7 @@ public class ThetaStarTest {
     void testPerformance() {
         MapR2 map = new MapR2() {
             @Override
-            public boolean blocked(double x, double y) {
+            public boolean blocked(Translation2d p) {
                 return false;
             }
         };
@@ -111,10 +112,10 @@ public class ThetaStarTest {
 
     @Test
     void test2026() {
-        Grid2026 grid2026 = new Grid2026();
+        JordanCurveMapR2 map = new JordanCurveMapR2(Grid2026.m_boundary, Grid2026.m_obstacles);
         Grid grid = new Grid(
-                grid2026,
-                grid2026.extent(),
+                map,
+                Grid2026.extent,
                 Grid2026.SCALE);
         ThetaStar th = new ThetaStar(grid, new DDA());
         FieldThetaStar fts = new FieldThetaStar(th, Grid2026.SCALE);
@@ -126,10 +127,10 @@ public class ThetaStarTest {
 
     @Test
     void testPath() {
-        Grid2026 grid2026 = new Grid2026();
+        JordanCurveMapR2 map = new JordanCurveMapR2(Grid2026.m_boundary, Grid2026.m_obstacles);
         Grid grid = new Grid(
-                grid2026,
-                grid2026.extent(),
+                map,
+                Grid2026.extent,
                 Grid2026.SCALE);
         ThetaStar th = new ThetaStar(grid, new DDA());
         FieldThetaStar fts = new FieldThetaStar(th, Grid2026.SCALE);

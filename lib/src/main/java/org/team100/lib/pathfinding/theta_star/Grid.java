@@ -25,7 +25,7 @@ public class Grid {
             for (int row = 0; row < rows; ++row) {
                 double x = x(col);
                 double y = y(row);
-                boolean b = map.blocked(x, y);
+                boolean b = map.blocked(new Translation2d(x, y));
                 if (DEBUG)
                     System.out.printf("%.1f %.1f %d %d %b\n", x, y, col, row, b);
                 blocked[row][col] = b;

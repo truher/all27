@@ -6,7 +6,7 @@ import java.util.List;
 import org.team100.lib.geometry.GeometryUtil;
 import org.wpilib.math.geometry.Translation2d;
 
-public class ConvexPolygon {
+public class ConvexPolygon implements JordanCurve {
     private final List<Translation2d> m_vertices;
 
     public ConvexPolygon(List<Translation2d> vertices) {
@@ -20,9 +20,7 @@ public class ConvexPolygon {
         this(r.getVertices());
     }
 
-    /**
-     * True if the polygon (including its boundary) contains the point.
-     */
+    @Override
     public boolean contains(Translation2d p) {
         // A point is inside a CCW-sorted convex polygon if it is to the left of every
         // segment.

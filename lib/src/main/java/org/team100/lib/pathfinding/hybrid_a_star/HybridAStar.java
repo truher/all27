@@ -10,6 +10,7 @@ import org.team100.lib.geometry.r2.AccelerationR2;
 import org.team100.lib.pathfinding.MapR2;
 import org.team100.lib.state.ControlR1;
 import org.team100.lib.state.ControlR2;
+import org.wpilib.math.geometry.Translation2d;
 
 /**
  * Hybrid A-Star
@@ -72,12 +73,12 @@ public class HybridAStar {
     }
 
     public List<TimedControlR2> findPath(State start, State end) {
-        if (map.blocked(start.x, start.y)) {
+        if (map.blocked(start.translation())) {
             if (DEBUG)
                 System.out.println("start is blocked");
             return List.of();
         }
-        if (map.blocked(end.x, end.y)) {
+        if (map.blocked(end.translation())) {
             if (DEBUG)
                 System.out.println("end is blocked");
             return List.of();
@@ -147,9 +148,10 @@ public class HybridAStar {
         // step backwards so that the first step checks the endpoint.
         for (int i = OBSTACLE_CHECK_STEPS; i > 0; i--) {
             double t = (double) i / OBSTACLE_CHECK_STEPS;
-            double x = s0.x + t * (s1.x - s0.x);
-            double y = s0.y + t * (s1.y - s0.y);
-            if (map.blocked(x, y))
+            Translation2d p = s0.translation().plus(
+                    s1.translation().minus(s0.translation())
+                            .times(t));
+            if (map.blocked(p))
                 return false;
         }
         return true;

@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 
 import org.team100.lib.geometry.se2.VelocitySE2;
 import org.team100.lib.pathfinding.Grid2026;
+import org.team100.lib.pathfinding.JordanCurveMapR2;
 import org.team100.lib.state.ControlR1;
 import org.team100.lib.state.ControlR2;
 import org.team100.lib.state.ControlSE2;
@@ -24,8 +25,8 @@ public class HybridAStarTrajectory
 
     public HybridAStarTrajectory(Supplier<Translation2d> end) {
         m_end = end;
-        Grid2026 grid2026 = new Grid2026();
-        m_planner = new HybridAStar(grid2026);
+        JordanCurveMapR2 map = new JordanCurveMapR2(Grid2026.m_boundary, Grid2026.m_obstacles);
+        m_planner = new HybridAStar(map);
     }
 
     @Override
